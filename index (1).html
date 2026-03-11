@@ -1,0 +1,37 @@
+package beast_store.hud
+
+import android.app.Service
+import android.content.Intent
+import android.graphics.PixelFormat
+import android.os.IBinder
+import android.view.*
+
+class FloatingHUD : Service() {
+
+    private lateinit var windowManager: WindowManager
+    private lateinit var hud: View
+
+    override fun onCreate() {
+        super.onCreate()
+
+        hud = LayoutInflater.from(this).inflate(R.layout.layout_hud, null)
+
+        val params = WindowManager.LayoutParams(
+            420,
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+            PixelFormat.TRANSLUCENT
+        )
+
+        params.gravity = Gravity.TOP or Gravity.CENTER
+        params.y = 200
+
+        windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
+        windowManager.addView(hud, params)
+    }
+
+    override fun onBind(intent: Intent?): IBinder? {
+        return null
+    }
+}
